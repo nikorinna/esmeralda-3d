@@ -12,7 +12,7 @@ Created and directed by **Nicole Venegas**, with AI-assisted development.
 
 I wanted to see the *Esmeralda*, Chile's training ship, sailing at sunset: the cadets up on the yards, the flag in the wind, the sun coming through the sails.
 
-My first attempt was a flat drawing that barely moved. The colours were lovely, but nothing in it felt like the sea. So I turned the project into a question: **what makes a scene feel real?**
+My first attempt was a flat drawing with no movement. The colours were lovely, but nothing in it felt like the sea. So I turned the project into a question: **what makes a scene feel real?**
 
 ![Left: the first flat sketch. Right: the final 3D scene](media/first-sketch-vs-final.jpg)
 

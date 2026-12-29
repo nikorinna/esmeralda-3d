@@ -12,7 +12,7 @@
 
 I asked for something simple: the *Esmeralda* sailing at sunset, with the cadets up on the yards, the Chilean flag and rays of sun.
 
-What came back was a flat drawing. The flag floated on its own, the sails were rectangles, the sea was a set of lines, and in six seconds almost nothing moved. The colours were beautiful, and that was worth keeping.
+What came back was a flat drawing. The flag floated on its own, the sails were rectangles, the sea was a set of lines, and there was no movement. The colours were beautiful, and that was worth keeping.
 
 ![Left: the first flat sketch. Right: the final 3D scene](../media/first-sketch-vs-final.jpg)
 
