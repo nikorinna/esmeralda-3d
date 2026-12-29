@@ -5,8 +5,8 @@
 |---|---|---|
 | The image is washed out | Too much volumetric light or haze | Lower the rays first, then the haze |
 | Hard line at the horizon | Sea and sky with different air colour | The same colour function for both |
-| The flag looks like corrugated cardboard | A uniform mathematical wave | `tela.js` |
-| The flag hangs limp | The wind is weaker than the cloth | Raise the wind strength in `tela.js`; it grows with speed |
+| The flag looks like corrugated cardboard | A uniform mathematical wave | `cloth.js` |
+| The flag hangs limp | The wind is weaker than the cloth | Raise the wind strength in `cloth.js`; it grows with speed |
 | Blue, washed-out night | The sky lights the scene too much | Lower `environmentIntensity` and darken the sky; let the lanterns lead |
 | Foam looks like cream | Uniform white around the rock | Break it with two noises of different scale and lower the opacity |
 | Rings or dark patches on sails and cloth | The surface shadows itself at grazing light | Raise `shadow.bias`: here it went from −0.0006 to −0.0035 |

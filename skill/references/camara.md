@@ -5,15 +5,15 @@ In `scripts/camara.js`. Each receives the centre and length of the subject, and 
 | Name | In English | What it communicates | Use it for |
 |---|---|---|---|
 | `travelling` | Tracking shot | Accompany | Something moving forward |
-| `contrapicado` (preset identifier) | Low angle | Grandeur | Bows, towers, façades |
-| `grua` | Crane up | Reveal the place | Opening or closing |
-| `orbita` | Orbit | Show the whole object | A product, a monument |
-| `dron` (preset identifier) | FPV drone | Vertigo, being there | Passing through sails, arches, streets |
+| `low-angle` (preset identifier) | Low angle | Grandeur | Bows, towers, façades |
+| `crane` | Crane up | Reveal the place | Opening or closing |
+| `orbit` | Orbit | Show the whole object | A product, a monument |
+| `drone` (preset identifier) | FPV drone | Vertigo, being there | Passing through sails, arches, streets |
 | `dronFluido` | Smooth drone | Flying alongside something, unhurried | Tracing a ship, a street, a building |
 | `dollyZoom` | Dolly zoom | The place closes in | A tense moment, once |
 | `cambioDeFoco` | Rack focus | Moving attention from one thing to another | Two planes with a story |
 | `camaraLenta` | Slow motion | Weight, detail | Water, cloth, dust |
-| `barrido` | Whip pan | Energy | Joining two shots: cut at the blurriest point |
+| `sweep` | Whip pan | Energy | Joining two shots: cut at the blurriest point |
 
 ## So the computer does not show
 A camera looks "geometric" when it moves at constant speed, turns at marked points, or always looks at a fixed centre. `dronFluido` avoids this:

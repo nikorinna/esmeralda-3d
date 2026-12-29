@@ -2,7 +2,7 @@
 
 Three Three.js scenes built to learn one technique at a time: a house by the water, a river at dusk, and a 30-second vertical video of the training ship *Esmeralda* at sunset.
 
-![The Esmeralda at dusk, from the video](media/cover.jpg)
+![The training ship Esmeralda at sunset, rendered with Three.js](media/hero-ship.jpg)
 
 **Unofficial recreation, for educational purposes.** This is not official material of the Chilean Navy and has no affiliation with it. The ship's name and flag belong to their owners; they appear here only as part of the recreation.
 
@@ -12,7 +12,7 @@ Three Three.js scenes built to learn one technique at a time: a house by the wat
 
 | Folder | Contents |
 |---|---|
-| `scripts/` | The scenes (`main.js` ship, `laboratorio.js` house, `rio.js` river), standalone pieces (`tela.js`, `ocean.js`, `camara.js`, `efectos.js`), the renderer, the join script and the original music |
+| `scripts/` | The scenes (`main.js` ship, `laboratorio.js` house, `rio.js` river), standalone pieces (`cloth.js`, `ocean.js`, `camara.js`, `efectos.js`), the renderer, the join script and the original music |
 | `skill/` | The `escena-3d-realista` skill: the method, a vocabulary of techniques with values, the camera moves, and a table of faults with their fixes |
 | `media/` | The 30-second video, the house layers, the river layers and the camera-move guide |
 | `docs/` | Provenance of the material and the results of the checks |
@@ -56,13 +56,13 @@ The river shows five layers of the same scene. Each one adds one effect:
 4. **Soft particles:** dew and fireflies that fade without a hard edge.
 5. **Selective glow:** a halo only on the lanterns and fireflies.
 
-![Layer 0: base](media/river-capa-0.jpg)
-![Layer 1: current](media/river-capa-1.jpg)
-![Layer 2: low mist](media/river-capa-2.jpg)
-![Layer 3: soft particles](media/river-capa-3.jpg)
-![Layer 4: selective glow](media/river-capa-4.jpg)
+![Layer 0: base](media/river-layer-0.jpg)
+![Layer 1: current](media/river-layer-1.jpg)
+![Layer 2: low mist](media/river-layer-2.jpg)
+![Layer 3: soft particles](media/river-layer-3.jpg)
+![Layer 4: selective glow](media/river-layer-4.jpg)
 
-Layers 0 to 4 are in `media/river-capa-*.jpg`.
+Layers 0 to 4 are in `media/river-layer-*.jpg`.
 
 ## Techniques: what is seen, where it is, and whether it was tested
 
@@ -72,8 +72,8 @@ Status: **tested in the video** · **tested in the house** · **tested in the ri
 |---|---|---|---|
 | Sea with waves that do not repeat | Procedural waves, computed | `ocean.js` | Tested in the video |
 | Ship rising and falling with the waves | Buoyancy: the hull follows the sea's height | `main.js` | Tested in the video |
-| Main flag rippling | Cloth simulation (Verlet): mass-spring with turbulent wind | `tela.js`, used in `ship.js` | Tested in the video |
-| Sails and small flags moving | Wind animation in the vertex shader (procedural, not physical) | `VIENTO` in `efectos.js` | Tested in the video |
+| Main flag rippling | Cloth simulation (Verlet): mass-spring with turbulent wind | `cloth.js`, used in `ship.js` | Tested in the video |
+| Sails and small flags moving | Wind animation in the vertex shader (procedural, not physical) | `WIND` in `efectos.js` | Tested in the video |
 | Repeated rigging, leaves and blades | Instancing: many copies sharing one geometry | `InstancedMesh` in `ship.js`, `laboratorio.js`, `rio.js` | Tested in the video and the house |
 | Tiles, shutters, sails and rigging | Procedural modelling from rules | `ship.js`, `laboratorio.js` | Tested in the video and the house |
 | Wood, metal, cloth and rock with detail | PBR materials: colour, relief and gloss | `ship.js`, Poly Haven textures | Tested in the video and the house |
@@ -85,14 +85,14 @@ Status: **tested in the video** · **tested in the house** · **tested in the ri
 | Distant objects lose contrast | Exponential distance fog (not volumetric) | `addFog` in `main.js` | Tested in the video |
 | Sunset-coloured sky | Sky shader with the sun's position | `skyc` in `main.js` | Tested in the video |
 | Reflection on the water | Mirror camera under the surface, plus sky reflection | `main.js` | Tested in the video |
-| Depth of field | Blur by distance | `DESENFOQUE` in `main.js` | Tested in the video |
+| Depth of field | Blur by distance | `DOF` in `main.js` | Tested in the video |
 | Film colour | ACES tone mapping and colour grading at the end | `main.js` | Tested in the video |
 | Vignette and grain | Final colour pass | Colour pass in `laboratorio.js` and `rio.js` | Tested in the house and the river |
 | Slight camera pulse | A sway of a few centimetres | `camara.js` | Tested in the video |
 | Camera moves | Tracking, orbit, drone, dolly zoom, rack focus, whip pan | `camara.js`, `SHOTS` list in `main.js` | Tested in the video |
 | Glow on lanterns and windows | Emissive materials | `main.js`, `ship.js` | Tested in the video |
 | Caustics under water (experimental, off by default) | A net of light over submerged surfaces, written for this project. Enabled only with `?caustics=1` in the house scene; when the flag is off, the function is not added to the shader | `CAUSTICAS` in `efectos.js`, `CAUSTICS_ON` in `laboratorio.js` | Experimental. Judged less convincing than without it, so off by default. Not used in the video |
-| Subsurface light in sails | Light passing through cloth (approximate) | `TRASPASO` in `efectos.js` | Tested in the house |
+| Subsurface light in sails | Light passing through cloth (approximate) | `TRANSMISSION` in `efectos.js` | Tested in the house |
 | Current that goes around rocks | Flow map | `rio.js` | Tested in the river |
 | Low mist | Height fog, tinted by lanterns | `BRUMA` in `rio.js` | Tested in the river |
 | Fireflies and dew | Soft particles | `rio.js` | Tested in the river |
@@ -127,14 +127,14 @@ CHROME=/path/to/chrome node scripts/render.mjs still 6 720 1280
 - `CHROME` sets the browser path and is required. `render.mjs` exits with a message if it is missing.
 - `render.mjs` checks FFmpeg's exit status. If FFmpeg fails or cannot start, it prints `FAILED`, removes the temporary file, and exits with status 1. No `part_*.mp4` is written in that case.
 - House: `npx esbuild scripts/laboratorio.js --bundle --outfile=b.js`, then `CAPAS=1 CHROME=... node scripts/render.mjs still 0,4,8 720 900`.
-- River: `npx esbuild scripts/rio.js --bundle --outfile=b.js`, then `Q="capa=N" CHROME=... node scripts/render.mjs still 1 720 900`, with N from 0 to 4.
+- River: `npx esbuild scripts/rio.js --bundle --outfile=b.js`, then `Q="layer=N" CHROME=... node scripts/render.mjs still 1 720 900`, with N from 0 to 4.
 
 ### Music
 
 - `python3 scripts/music.py` writes **`music.wav`**: the musical score (male choir without words, low strings, drum, sea and wind). This is the version in the delivered video.
-- `python3 scripts/music.py mar` writes **`mar.wav`**: sea and wind only, without the score.
+- `python3 scripts/music.py sea` writes **`sea.wav`**: sea and wind only, without the score.
 
-The delivered video's audio track was compared with the regenerated `music.wav` (the score is deterministic: fixed random seed). The correlation was 0.99 with `music.wav` and 0.33 with `mar.wav`.
+The delivered video's audio track was compared with the regenerated `music.wav` (the score is deterministic: fixed random seed). The correlation was 0.99 with `music.wav` and 0.33 with `sea.wav`.
 
 ### Rendering and joining the full video (without regenerating it now)
 
@@ -171,7 +171,7 @@ The join step was tested by splitting `media/esmeralda.mp4` into two segments, j
 
 This project is an independent artistic interpretation inspired by the Chilean Navy's training ship Esmeralda. It was developed as an experiment in procedural 3D graphics, animation and AI-assisted creative workflows. It is not a historically accurate or blueprint-based reconstruction. The prominent ship-name lettering was added for visual identification, and other visual details reflect artistic choices and technical simplifications.
 
-Camera preset names in `scripts/camara.js` (for example `contrapicado`, `grua`, `orbita`, `dron`) and the URL parameter `capa` are Spanish identifiers kept for compatibility.
+Camera preset names in `scripts/camara.js` are English (`travelling`, `lowAngle`, `crane`, `orbit`, `drone`). The URL parameters `capa` and `capas` in `scripts/rio.js` keep their original Spanish names so existing render commands still work.
 
 This is an **independent artistic recreation**. It is not a technical or historically exact reconstruction of the ship, and it has no affiliation with the Chilean Navy.
 

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {bandera} from './tela.js';
+import {simulateFlag} from './cloth.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),{lerp,clamp}=THREE.MathUtils;
 let sd=5;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -71,9 +71,9 @@ export function makeShip(U){const S=new THREE.Group();
  // staysails between masts
  [[9.5,28],[-10,9.5],[-29,-10]].forEach(([a,b])=>{const H=V(a+.6,25,0),T=V(b-3,13,0);sail(H,H.clone().add(V(.1,-.4,.03)),V(a+4,12.6,1.8),T,V(0,0,1.1),.3)});
  const sm=new THREE.MeshStandardMaterial({map:sailT,normalMap:ph('rough_linen','nor',22,22),normalScale:new THREE.Vector2(.35,.35),roughness:.88,side:THREE.DoubleSide});
- const tela=(sm,mueve)=>{sm.onBeforeCompile=s=>{s.uniforms.uT=U.uT;if(mueve)s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat fl=sin(uv.x*3.1416)*(1.-uv.y*.6);transformed+=normal*fl*(.09*sin(uT*2.3+position.x*.35+position.y*.3)+.035*sin(uT*7.+position.y*1.1+position.z));');
+ const cloth=(sm,mueve)=>{sm.onBeforeCompile=s=>{s.uniforms.uT=U.uT;if(mueve)s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat fl=sin(uv.x*3.1416)*(1.-uv.y*.6);transformed+=normal*fl*(.09*sin(uT*2.3+position.x*.35+position.y*.3)+.035*sin(uT*7.+position.y*1.1+position.z));');
   let c=THREE.ShaderChunk.lights_fragment_begin;c=c.replace(/RE_Direct\( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight \);/g,m=>m+'\nreflectedLight.directDiffuse+=directLight.color*saturate(-dot(geometryNormal,directLight.direction))*.62*diffuseColor.rgb*vec3(1.,.82,.6)*RECIPROCAL_PI;');
-  s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_begin>',c)}};tela(sm,true);
+  s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_begin>',c)}};cloth(sm,true);
  mesh(mergeGeometries(sg),sm);mesh(mergeGeometries(sp),buff);mesh(mergeGeometries(bl),dark);
  // --- rigging
  const L=[],ln=(a,b)=>L.push(a.x,a.y,a.z,b.x,b.y,b.z);
@@ -94,14 +94,14 @@ export function makeShip(U){const S=new THREE.Group();
  const D=[];for(const s of[1,-1])for(let i=0;i<30;i++){if(R()<.25)continue;const x=-41+i*2.75,p=hullP(uOf(x),1,s);D.push([V(x+R(),dy(x),p.z-s*.75),-s*Math.PI/2+R()*.5-.25])}for(const z of[-1.2,0,1.2])D.push([V(-22.5+R(),dy(-21)+5,z),0]);pl(false,D);
  // --- flags
  const fc=tex(cv(900,600,(g)=>{g.fillStyle='#f4f2ee';g.fillRect(0,0,900,300);g.fillStyle='#d52b1e';g.fillRect(0,300,900,300);g.fillStyle='#0039a6';g.fillRect(0,0,300,300);g.fillStyle='#fff';g.beginPath();for(let i=0;i<10;i++){const r=i%2?29:75,a=-Math.PI/2+i*Math.PI/5;g.lineTo(150+r*Math.cos(a),150+r*Math.sin(a))}g.fill()}));
- const fm=new THREE.MeshStandardMaterial({map:fc,normalMap:ph('rough_linen','nor',9,6),normalScale:new THREE.Vector2(.55,.55),roughness:.9,color:0xc9c4c0,side:THREE.DoubleSide});tela(fm,false);const flags=[];
+ const fm=new THREE.MeshStandardMaterial({map:fc,normalMap:ph('rough_linen','nor',9,6),normalScale:new THREE.Vector2(.55,.55),roughness:.9,color:0xc9c4c0,side:THREE.DoubleSide});cloth(fm,false);const flags=[];
  const flag=(p,w,ph)=>{const g=new THREE.PlaneGeometry(w,w/1.5,w>5?90:36,w>5?50:16),m=new THREE.Mesh(g,fm);g.translate(w/2,-w/3,0);const base=g.attributes.position.array.slice();m.position.copy(p);m.castShadow=true;S.add(m);flags.push({m,base,w,ph})};
- sp.length=0;const st=[spar(V(-46.4,8,0),V(-49.75,17.95,0),.13,.08,16),(()=>{const g=new THREE.SphereGeometry(.17,16,12);g.translate(-49.8,18.1,0);return g})()];const eb=V(-49.6,17.25,0),es=V(-46.4,8,0).sub(V(-49.6,17.6,0)).normalize();const tb=bandera(),tc=tex(cv(1800,1200,(g)=>{const c=(f,x,y,w,h)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};c('#eceae4',0,0,1800,600);c('#a81d18',0,600,1800,600);c('#0b2f7d',0,0,600,600);g.fillStyle='#f1efe9';g.beginPath();for(let i=0;i<10;i++){const r=i%2?58:152,a=-Math.PI/2+i*Math.PI/5;g.lineTo(300+r*Math.cos(a),300+r*Math.sin(a))}g.fill();
+ sp.length=0;const st=[spar(V(-46.4,8,0),V(-49.75,17.95,0),.13,.08,16),(()=>{const g=new THREE.SphereGeometry(.17,16,12);g.translate(-49.8,18.1,0);return g})()];const eb=V(-49.6,17.25,0),es=V(-46.4,8,0).sub(V(-49.6,17.6,0)).normalize();const tb=simulateFlag(),tc=tex(cv(1800,1200,(g)=>{const c=(f,x,y,w,h)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};c('#eceae4',0,0,1800,600);c('#a81d18',0,600,1800,600);c('#0b2f7d',0,0,600,600);g.fillStyle='#f1efe9';g.beginPath();for(let i=0;i<10;i++){const r=i%2?58:152,a=-Math.PI/2+i*Math.PI/5;g.lineTo(300+r*Math.cos(a),300+r*Math.sin(a))}g.fill();
    for(let i=0;i<2600;i++){g.fillStyle=`rgba(${R()<.5?0:255},${R()<.5?0:255},${R()<.5?0:255},${R()*.018})`;g.fillRect(R()*1800,R()*1200,30+R()*260,2+R()*7)}
    const cos=(x,y,w,h)=>{g.fillStyle='rgba(20,15,20,.20)';g.fillRect(x,y,w,h)};cos(0,596,1800,3);cos(0,606,1800,2);cos(597,0,3,600);cos(606,0,2,600);cos(0,300,600,2);for(const y of[200,400,800,1000])cos(y<600?608:0,y,1800,2);
-   g.fillStyle='#e6e2d6';g.fillRect(0,0,26,1200);cos(27,0,2,1200);g.strokeStyle='rgba(20,15,20,.22)';g.lineWidth=2;g.strokeRect(14,14,1772,1172);g.strokeRect(20,20,1760,1160)})),tm=new THREE.MeshStandardMaterial({map:tc,normalMap:ph('rough_linen','nor',14,9),normalScale:new THREE.Vector2(.35,.35),roughness:.93,side:THREE.DoubleSide,envMapIntensity:.9});tela(tm,false);
- const ens=new THREE.Mesh(tb.geo,tm);ens.castShadow=ens.receiveShadow=true;ens.frustumCulled=false;const eg=new THREE.Group();eg.position.copy(eb);eg.rotation.z=.33;eg.add(ens);S.add(eg);S.userData.bandera=tb;MX.forEach((x,i)=>{st.push(spar(V(x-.9,MH[i],0),V(x-.95,MH[i]+3,0),.06,.04));flag(V(x-.95,MH[i]+2.9,0),3.6,1.7*i+1)});mesh(mergeGeometries(st),buff);
- S.userData.update=t=>{S.userData.bandera.pon(t%8.9);for(const f of flags){const a=f.m.geometry.attributes.position,A=a.array;for(let i=0;i<a.count;i++){const x=f.base[i*3],y=f.base[i*3+1],u=x/f.w,q=7.2*u-t*7.5+f.ph;const o=f.w*(.088*Math.sin(q+y/f.w*1.9)+.045*Math.sin(q*1.9+1+y/f.w*4.2)+.016*Math.sin(q*3.7+y/f.w*9.))*Math.pow(u,.7);
+   g.fillStyle='#e6e2d6';g.fillRect(0,0,26,1200);cos(27,0,2,1200);g.strokeStyle='rgba(20,15,20,.22)';g.lineWidth=2;g.strokeRect(14,14,1772,1172);g.strokeRect(20,20,1760,1160)})),tm=new THREE.MeshStandardMaterial({map:tc,normalMap:ph('rough_linen','nor',14,9),normalScale:new THREE.Vector2(.35,.35),roughness:.93,side:THREE.DoubleSide,envMapIntensity:.9});cloth(tm,false);
+ const ens=new THREE.Mesh(tb.geo,tm);ens.castShadow=ens.receiveShadow=true;ens.frustumCulled=false;const eg=new THREE.Group();eg.position.copy(eb);eg.rotation.z=.33;eg.add(ens);S.add(eg);S.userData.flag=tb;MX.forEach((x,i)=>{st.push(spar(V(x-.9,MH[i],0),V(x-.95,MH[i]+3,0),.06,.04));flag(V(x-.95,MH[i]+2.9,0),3.6,1.7*i+1)});mesh(mergeGeometries(st),buff);
+ S.userData.update=t=>{S.userData.flag.place(t%8.9);for(const f of flags){const a=f.m.geometry.attributes.position,A=a.array;for(let i=0;i<a.count;i++){const x=f.base[i*3],y=f.base[i*3+1],u=x/f.w,q=7.2*u-t*7.5+f.ph;const o=f.w*(.088*Math.sin(q+y/f.w*1.9)+.045*Math.sin(q*1.9+1+y/f.w*4.2)+.016*Math.sin(q*3.7+y/f.w*9.))*Math.pow(u,.7);
    // streams aft and slightly to leeward
    const dx=-.93*x*.97,dz=.36*x;A[i*3]=dx+o*.36;A[i*3+1]=y-f.w*.09*u*u+f.w*.02*Math.sin(q*.7)*u;A[i*3+2]=dz+o*.93}a.needsUpdate=true;f.m.geometry.computeVertexNormals()}};
  return S}
