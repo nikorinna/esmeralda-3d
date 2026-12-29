@@ -1,6 +1,6 @@
 # Historical Accuracy & Artistic Choices
 
-This project is an **independent artistic recreation** of the Chilean Navy training ship *Esmeralda*, made with code for educational purposes. It is not a technical or historically exact reconstruction of the ship. It is not official material and has no affiliation with the Chilean Navy.
+This project is an **independent artistic recreation** of the Chilean Navy training ship *Esmeralda*, built with Three.js for educational purposes. It is not a technical or historically exact reconstruction of the ship. It is not official material and has no affiliation with the Chilean Navy.
 
 This page separates what is based on official or documented references from what was chosen for the image, the story or the viewer's understanding.
 

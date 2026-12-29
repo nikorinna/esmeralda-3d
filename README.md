@@ -1,8 +1,8 @@
 # La Esmeralda
 
-![The training ship Esmeralda sailing at sunset, a 3D scene made with code](media/hero-ship.jpg)
+![The training ship Esmeralda sailing at sunset, a 3D scene built with Three.js](media/hero-ship.jpg)
 
-A 30-second film of a tall ship at sunset, made entirely with code. An exploration of how far a 3D scene can go when you build it one decision at a time.
+A 30-second film of a tall ship at sunset, procedurally built with Three.js and CC0 textures. An exploration of how far a 3D scene can go when you build it one decision at a time.
 
 Created and directed by **Nicole Venegas**, with AI-assisted development.
 
@@ -16,7 +16,7 @@ My first attempt was a flat drawing that barely moved. The colours were lovely, 
 
 ![Left: the first flat sketch. Right: the final 3D scene](media/first-sketch-vs-final.jpg)
 
-*Where it started, and where it ended.*
+*The first version and the final film.*
 
 ## How I got there
 
@@ -26,7 +26,9 @@ My first attempt was a flat drawing that barely moved. The colours were lovely, 
 
 **Then I tried moving water and mist.** A river at dusk was the place to test current, foam, low fog and the glow of the lanterns.
 
-![The river before and after adding current, mist and glow](media/river-before-after.jpg)
+![The same river scene with its effects off and on: current, mist and glow](media/river-before-after.jpg)
+
+*The house and river images are renders of the finished scenes with their layers switched on step by step.*
 
 **Then I returned to the ship**, planned it shot by shot, and reviewed every version until the details held up.
 
@@ -36,7 +38,7 @@ My first attempt was a flat drawing that barely moved. The colours were lovely, 
 |---|---|
 | ![The flag before and after](media/fix-flag.jpg) | **The flag was backwards.** The camera was filming it from behind. I moved the camera to the other side of the ship and had the flag rebuilt as simulated cloth, so it has weight. |
 | ![The ship's name before and after](media/fix-name.jpg) | **The name was hard to read.** I gave it its own close-up and more time on screen. |
-| ![The camera path before and after](media/fix-camera.jpg) | **The camera felt mechanical.** One long, smooth curve replaced a path full of sharp turns. |
+| ![Illustration of the camera path before and after](media/fix-camera.jpg) | **The camera felt mechanical.** One long, smooth curve replaced a path full of sharp turns. *(Illustration, not the exact path.)* |
 
 The [case study](docs/CASE_STUDY.md) tells the full story, including the research and the shot list.
 
@@ -61,4 +63,4 @@ The look is realistic, not photographic. People are small and have no faces, and
 
 ## Credits and licence
 
-Code and skill: [MIT](LICENSE). Video, images and music: [CC BY-NC 4.0](LICENSE-CONTENT.md). Textures by [Poly Haven](https://polyhaven.com) (CC0). Full details in [provenance and credits](docs/PROVENANCE.md) and [checks](docs/CHECKS.md).
+Code and skill: [MIT](LICENSE). Video, images and music: [CC BY-NC 4.0](LICENSE-CONTENT.md). Textures by [Poly Haven](https://polyhaven.com) (CC0). Full details in [provenance and credits](docs/PROVENANCE.md), [third-party notices](THIRD_PARTY_NOTICES.md) and [checks](docs/CHECKS.md).
