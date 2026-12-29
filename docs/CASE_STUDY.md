@@ -6,7 +6,7 @@
 **Format:** 30-second vertical video, with original music
 **Tools:** Three.js, JavaScript, custom shaders, Python and FFmpeg, with AI-assisted development
 
-[Watch the video](../media/esmeralda.mp4) · [Techniques](TECHNIQUES.md) · [Back to the project](../README.md)
+[Watch the video](../media/esmeralda.mp4) · [How I made it, in one minute](../media/making-of.mp4) · [Techniques](TECHNIQUES.md) · [Back to the project](../README.md)
 
 ## The idea
 
