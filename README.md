@@ -6,7 +6,7 @@ A 30-second film of a tall ship at sunset, procedurally built with Three.js and 
 
 Created and directed by **Nicole Venegas**, with AI-assisted development.
 
-**[Watch the video](media/esmeralda.mp4) · [How I made it, in one minute](media/making-of.mp4) · [Read the case study](docs/CASE_STUDY.md) · [See the techniques](docs/TECHNIQUES.md)**
+**[Watch the video](https://nikorinna.github.io/esmeralda.html#film) · [How I made it, in one minute (MP4 download)](https://github.com/nikorinna/esmeralda-3d/raw/main/media/making-of.mp4) · [Read the case study](docs/CASE_STUDY.md) · [See the techniques](docs/TECHNIQUES.md)**
 
 ## Why I made it
 
