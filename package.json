@@ -1,0 +1,19 @@
+{
+  "name": "esmeralda-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Three.js scene for the La Esmeralda video (unofficial artistic recreation, for educational purposes)",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild scripts/main.js --bundle --outfile=b.js",
+    "still": "node scripts/render.mjs still 1,6,12 540 960"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "puppeteer-core": "26.3.0"
+  },
+  "license": "MIT"
+}

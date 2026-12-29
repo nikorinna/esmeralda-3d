@@ -1,0 +1,8 @@
+node_modules/
+tex/
+b.js
+r.js
+s_*.jpg
+part_*.mp4
+*.log
+__pycache__/
