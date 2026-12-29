@@ -91,7 +91,7 @@ Status: **tested in the video** · **tested in the house** · **tested in the ri
 | Slight camera pulse | A sway of a few centimetres | `camara.js` | Tested in the video |
 | Camera moves | Tracking, orbit, drone, dolly zoom, rack focus, whip pan | `camara.js`, `SHOTS` list in `main.js` | Tested in the video |
 | Glow on lanterns and windows | Emissive materials | `main.js`, `ship.js` | Tested in the video |
-| Caustics under water (experimental, off by default) | A net of light over submerged surfaces, written for this project. Enabled only with `?caustics=1` in the house scene | `CAUSTICAS` in `efectos.js`, `CAUSTICS_ON` in `laboratorio.js` | Experimental. Judged less convincing than without it, so off by default. Not used in the video |
+| Caustics under water (experimental, off by default) | A net of light over submerged surfaces, written for this project. Enabled only with `?caustics=1` in the house scene; when the flag is off, the function is not added to the shader | `CAUSTICAS` in `efectos.js`, `CAUSTICS_ON` in `laboratorio.js` | Experimental. Judged less convincing than without it, so off by default. Not used in the video |
 | Subsurface light in sails | Light passing through cloth (approximate) | `TRASPASO` in `efectos.js` | Tested in the house |
 | Current that goes around rocks | Flow map | `rio.js` | Tested in the river |
 | Low mist | Height fog, tinted by lanterns | `BRUMA` in `rio.js` | Tested in the river |
@@ -192,4 +192,4 @@ Proposed licences, pending the owner's final confirmation:
 - Media (the video, the images and the river and house layers): **CC BY-NC 4.0** (see `LICENSE-CONTENT.md`). This keeps commercial use reserved.
 - Third-party material keeps its own licence. The Poly Haven textures are CC0 and are downloaded, not included. Three.js is MIT. The rest is listed in `docs/PROVENANCE.md`.
 
-The caustics function was replaced with our own code in this revision, so no third-party caustic shader remains. See `docs/PROVENANCE.md`.
+The caustics function was replaced with our own code in this revision, so no third-party caustic shader remains. It is added to the house shader only with `?caustics=1`. See `docs/PROVENANCE.md`.

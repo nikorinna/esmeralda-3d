@@ -13,7 +13,7 @@ const tL=T('brick_wall_10','diff'),tM=T('wood_shutter','diff'),tC=T('cliff_side'
 // One material: the type decides what is applied. 0 stone 1 wall 2 wood 3 leaf 4 hill 5 metal 6 glass
 const mat=(tipo,color,x={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.8,side:THREE.DoubleSide,...x});m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,{tL:{value:tL},tM:{value:tM},tCe:{value:tC}});
  s.vertexShader='varying vec3 vW,vWN;uniform float uT,uK;\n'+VIENTO+'\n'+s.vertexShader.replace('#include <project_vertex>',`vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nwq=modelMatrix*wq;${tipo==3?'if(uK>=5.)wq.xyz+=viento(wq.xyz,uT,.03*max(0.,wq.y-1.));':''}vW=wq.xyz;vec3 wn=objectNormal;\n#ifdef USE_INSTANCING\nwn=mat3(instanceMatrix)*wn;\n#endif\nvWN=normalize(mat3(modelMatrix)*wn);vec4 mvPosition=viewMatrix*wq;gl_Position=projectionMatrix*mvPosition;`);
- s.fragmentShader=`varying vec3 vW,vWN;uniform float uK,uT;uniform vec3 uL,uP;uniform sampler2D tL,tM,tCe;\n`+RUIDO+RELIEVE+CAUSTICAS+TRASPASO+BORDE+'\nfloat gH,gR,gMoj;\n'+s.fragmentShader
+ s.fragmentShader=`varying vec3 vW,vWN;uniform float uK,uT;uniform vec3 uL,uP;uniform sampler2D tL,tM,tCe;\n`+RUIDO+RELIEVE+(CAUSTICS_ON?CAUSTICAS:'')+TRASPASO+BORDE+'\nfloat gH,gR,gMoj;\n'+s.fragmentShader
  .replace('#include <color_fragment>',`#include <color_fragment>
  gH=0.;gR=.8;gMoj=0.;vec3 wn=normalize(vWN);vec2 q=abs(wn.y)>.6?vW.xz:abs(wn.x)>.6?vW.zy:vW.xy;
  if(uK>=3.){float n=fbm(q*2.3),f=fbm(q*11.);
