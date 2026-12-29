@@ -37,8 +37,8 @@ Form, motion, materials, wear, light, water, air, colour. In that order: each la
 `scripts/` contains two complete scenes as a starting point:
 - `main.js`, `ship.js`, `ocean.js`: a ship at sea. Shots are in the `SHOTS` list.
 - `laboratorio.js`: a house by the water, with layers 0 to 8 to compare.
-- `rio.js`: a river at dusk with a bridge and lanterns, in five layers (`Q=capa=0` to `4`; `Q=capas=2.6` shows them one after another). Base for running water, grass, mist and night.
-- `efectos.js`, `camara.js` and `tela.js`: standalone pieces for another scene.
+- `rio.js`: a river at dusk with a bridge and lanterns, in five layers (`Q=layer=0` to `4`; `Q=layers=2.6` shows them one after another). Base for running water, grass, mist and night.
+- `efectos.js`, `camara.js` and `cloth.js`: standalone pieces for another scene.
 
 ```sh
 npm ci                                   # pinned dependencies

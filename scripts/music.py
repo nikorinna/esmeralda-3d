@@ -1,5 +1,5 @@
 # Original score: male choir (wordless), low strings, drum, sea and wind. 30.1 s
-# Default: music.wav (musical version, matches the delivered video). Argument 'mar': mar.wav (sea and wind only).
+# Default: music.wav (musical version, matches the delivered video). Argument 'sea': sea.wav (sea and wind only).
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
@@ -53,8 +53,8 @@ def sea(s):
     y=lp(z,500)*(.7+.9*sw)*1.5+bp(z,500,4200)*(.18+.75*sw**3+.4*sw2**4)
     y*=1+.7*np.exp(-((t-14.2)/1.6)**2);return y+bp(r.normal(0,1,N),260,620)*(.5+.4*np.sin(2*np.pi*t/7+s))
 a,c=sea(1),sea(2);q=.115/np.sqrt(np.mean(a**2));import sys
-MU=0 if 'mar' in sys.argv else .80 # python3 music.py mar: sea and wind only
+MU=0 if 'sea' in sys.argv else .80 # python3 music.py sea: sea and wind only
 o=np.stack([L[:N]*MU+a*q*.62,Rr[:N]*MU+c*q*.62],1)
 for s in[1.8,5.4,9.8,14.6,18.9,23.2]:
     n=int(.7*SR);x=np.arange(n)/SR;p=np.cumsum(38+30*x+6*np.sin(9*x))/SR;y=bp((np.diff(np.floor(p),prepend=0)>0)*1.,280,1300)*np.sin(np.pi*x/.7);i=int(s*SR);o[i:i+n]+=(y/abs(y).max()*.035)[:,None]
-o*=(np.clip(t/.5,0,1)*np.clip((D-t)/1.6,0,1))[:,None];o=np.tanh(o*1.15);o*=(.86 if MU else .5)/abs(o).max();wavfile.write('music.wav' if MU else 'mar.wav',SR,(o*32767).astype(np.int16));print('rms',np.sqrt(np.mean(o**2)))
+o*=(np.clip(t/.5,0,1)*np.clip((D-t)/1.6,0,1))[:,None];o=np.tanh(o*1.15);o*=(.86 if MU else .5)/abs(o).max();wavfile.write('music.wav' if MU else 'sea.wav',SR,(o*32767).astype(np.int16));print('rms',np.sqrt(np.mean(o**2)))

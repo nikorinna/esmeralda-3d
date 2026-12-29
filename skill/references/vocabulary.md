@@ -9,12 +9,12 @@ Note: items marked "not confirmed" were named in this list but are not verified 
 |---|---|---|---|---|
 | Procedural modelling | Creates tiles, shutters, sails or rigging from rules | Many similar pieces | `ship.js`, `laboratorio.js` | E L |
 | Noise displacement | Deforms a surface with noise | Rocks, terrain | `main.js`, the lighthouse rock | E |
-| Hydraulic erosion | Simulated droplets carve gullies into a hill | Background mountains | `erosionar()` | L |
-| Fractal branching | Each branch splits into smaller branches | Trees | `ramificar()` | L |
+| Hydraulic erosion | Simulated droplets carve gullies into a hill | Background mountains | `erode()` | L |
+| Fractal branching | Each branch splits into smaller branches | Trees | `branch()` | L |
 | Instancing | Repeats thousands of leaves or people without slowing the scene | Foliage, crowds. 42,000 grass blades in `rio.js` | `InstancedMesh` | E L |
 | Procedural waves | Ocean computed from physics, not a repeating animation | Open sea | `ocean.js`, `wind` 6 calm to 12 rough | E |
-| Wind animation | Moves leaves and distant cloth with gusts | Outdoors, background | `VIENTO`, sails and small flags | E L |
-| Cloth simulation | Wind pushes the cloth, weight pulls it down, the seam holds it | Flag, sail or cape **in the foreground** | `tela.js` (Verlet) | E |
+| Wind animation | Moves leaves and distant cloth with gusts | Outdoors, background | `WIND`, sails and small flags | E L |
+| Cloth simulation | Wind pushes the cloth, weight pulls it down, the seam holds it | Flag, sail or cape **in the foreground** | `cloth.js` (Verlet) | E |
 | Bezier curves, catenary | Curved eaves, cables hanging under their own weight | Roofs, power lines, slack rigging | — | — |
 | Shape grammar | Rules that assemble different buildings from the same pieces | Streets and cities | — | — |
 | Greebles | Small details that give scale: pipes, boxes, antennas | Façades, ships, ports | — | — |
@@ -28,8 +28,8 @@ Note: items marked "not confirmed" were named in this list but are not verified 
 | Normal mapping | Relief of each brick or plank | Scale 0.3 to 0.8 | E L |
 | Roughness map | Decides what is dry and what is wet | Dry 0.7 to 0.9; wet 0.06 | E L |
 | Weathering, surface imperfections | Peeling paint, rust, damp at the base of a wall | Little: too much looks dirty | E L |
-| Subsurface scattering | Light passing through leaves, sails, lamp glass | `TRASPASO`, 0.6 for sails. An approximation | E L |
-| Fresnel rim light | A line of light on the object's edge | `BORDE`, power 3.4, strength 0.16 | L |
+| Subsurface scattering | Light passing through leaves, sails, lamp glass | `TRANSMISSION`, 0.6 for sails. An approximation | E L |
+| Fresnel rim light | A line of light on the object's edge | `EDGE`, power 3.4, strength 0.16 | L |
 | Interior mapping | Fakes rooms behind a flat window | Buildings at night | — |
 | Canvas texture | Draws text or an image and applies it to a surface | Names, flags, posters, covers. This is how the ship's name was made | E |
 | Parallax occlusion mapping | Sinks joints and cobbles without extra geometry | Ground seen up close | — |
@@ -51,7 +51,7 @@ Note: items marked "not confirmed" were named in this list but are not verified 
 |---|---|---|---|
 | Golden hour lighting | Low, warm sun; long, cool shadows | Sun 6° to 25° above the horizon | E L |
 | Soft directional shadows | Ground the objects on the floor | Map of 3072 or 4096 | E L |
-| Ambient occlusion | Darkens corners and junctions | `OCLUSION`, radius 0.5 m | L |
+| Ambient occlusion | Darkens corners and junctions | `OCCLUSION`, radius 0.5 m | L |
 | Global illumination | Light that bounces and tints nearby surfaces | Here it is approximate: sky, ground and lamp | L |
 | Volumetric light (sun shafts) | Visible rays cut by sails or trees | Not confirmed in the code. There is only a comment in `main.js`. Lower this first if the image washes out | Not confirmed |
 | Distance fog (exponential) | Distant objects lose contrast and take the colour of the air | `addFog` in `main.js`: density 0.0004 in open sea; 0.0034 in a short scene. Not volumetric | E L |
@@ -68,8 +68,8 @@ Note: items marked "not confirmed" were named in this list but are not verified 
 ## Camera and colour
 | Term | What it does | Key | Status |
 |---|---|---|---|
-| Depth of field | Blurs what does not matter | `DESENFOQUE`, aperture 0.006 to 0.05 | E L |
-| Motion blur | Trail according to camera speed | Today only in `barrido`. Missing in the others | E partial |
+| Depth of field | Blurs what does not matter | `DOF`, aperture 0.006 to 0.05 | E L |
+| Motion blur | Trail according to camera speed | Today only in `sweep`. Missing in the others | E partial |
 | Camera pulse | A minimal sway, as if held by a person | 5 to 10 cm. More looks like an error | E |
 | Halation, lens grain | Reddish halo on strong lights and film grain | Very little. The grain is there; the reddish halo is not | E partial |
 | ACES filmic tone mapping | Strong lights keep their detail | Exposure 0.8 to 1.0 | E L |
