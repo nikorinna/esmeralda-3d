@@ -1,6 +1,6 @@
 # Case study: La Esmeralda
 
-![The training ship Esmeralda sailing at sunset, a 3D scene made with code](../media/hero-ship.jpg)
+![The training ship Esmeralda sailing at sunset, a 3D scene built with Three.js](../media/hero-ship.jpg)
 
 **Role:** concept, research, creative direction, shot planning and review
 **Format:** 30-second vertical video, with original music
@@ -16,7 +16,7 @@ What came back was a flat drawing. The flag floated on its own, the sails were r
 
 ![Left: the first flat sketch. Right: the final 3D scene](../media/first-sketch-vs-final.jpg)
 
-*The first sketch and the final scene.*
+*The first version and the final film.*
 
 "Make it more realistic" was not going to fix it. I needed to name what was missing.
 
@@ -32,13 +32,13 @@ I set the ship aside and started with a house by the water. One change at a time
 
 ![The same house in four steps: simple boxes, materials, evening light, and water with haze](../media/house-steps.jpg)
 
-*Simple boxes, then materials, then evening light, then water and haze.*
+*Simple boxes, then materials, then evening light, then water and haze. Rendered from the finished scene, with its layers switched on one by one.*
 
 A river at dusk came next, to explore what the house could not show: current that goes around the rocks, foam, low mist and light that glows only where it should.
 
-![The river before and after adding current, mist and glow](../media/river-before-after.jpg)
+![The same river scene with its effects off and on: current, mist and glow](../media/river-before-after.jpg)
 
-*The same river before and after current, mist and glow.*
+*The same scene with current, mist and glow switched off, then on.*
 
 The order that worked became the method for the ship: **shape, materials, water, light, and air last.**
 
@@ -78,13 +78,15 @@ On a phone, it was almost lost. It now has its own close-up, more time on screen
 
 ### The camera felt mechanical
 
-![Diagram of the camera path: sharp turns before, one smooth curve after](../media/fix-camera.jpg)
+![Illustration of the camera path: sharp turns before, one smooth curve after](../media/fix-camera.jpg)
+
+*An illustration of the change, not the exact path.*
 
 The drone shot crossed between the masts with sharp turns. It now follows one long curve beside the ship, and the camera looks slightly ahead of where it is going.
 
 ## The result
 
-A 30-second film in which the sea, the cloth, the light and the music are all generated with code, and a method I can use for the next scene. I also turned that method into [a skill](../skill/SKILL.md), a set of instructions that an AI assistant can follow.
+A 30-second film with a procedurally built ship, sea, light and music, surfaces that use CC0 textures, and a method I can use for the next scene. I also turned that method into [a skill](../skill/SKILL.md), a set of instructions that an AI assistant can follow.
 
 What I take from it:
 

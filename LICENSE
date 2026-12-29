@@ -22,4 +22,3 @@ SOFTWARE.
 
 Scope: this license covers the code in `scripts/` and the skill in `skill/`.
 Third-party material keeps its own license; see `docs/PROVENANCE.md`.
-Blocking before publication: the caustics function (`CAUSTICAS`) is not yet cleared for this license.
