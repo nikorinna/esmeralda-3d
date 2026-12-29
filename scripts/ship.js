@@ -71,7 +71,7 @@ export function makeShip(U){const S=new THREE.Group();
  // staysails between masts
  [[9.5,28],[-10,9.5],[-29,-10]].forEach(([a,b])=>{const H=V(a+.6,25,0),T=V(b-3,13,0);sail(H,H.clone().add(V(.1,-.4,.03)),V(a+4,12.6,1.8),T,V(0,0,1.1),.3)});
  const sm=new THREE.MeshStandardMaterial({map:sailT,normalMap:ph('rough_linen','nor',22,22),normalScale:new THREE.Vector2(.35,.35),roughness:.88,side:THREE.DoubleSide});
- const cloth=(sm,mueve)=>{sm.onBeforeCompile=s=>{s.uniforms.uT=U.uT;if(mueve)s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat fl=sin(uv.x*3.1416)*(1.-uv.y*.6);transformed+=normal*fl*(.09*sin(uT*2.3+position.x*.35+position.y*.3)+.035*sin(uT*7.+position.y*1.1+position.z));');
+ const cloth=(sm,moving)=>{sm.onBeforeCompile=s=>{s.uniforms.uT=U.uT;if(moving)s.vertexShader='uniform float uT;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloat fl=sin(uv.x*3.1416)*(1.-uv.y*.6);transformed+=normal*fl*(.09*sin(uT*2.3+position.x*.35+position.y*.3)+.035*sin(uT*7.+position.y*1.1+position.z));');
   let c=THREE.ShaderChunk.lights_fragment_begin;c=c.replace(/RE_Direct\( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight \);/g,m=>m+'\nreflectedLight.directDiffuse+=directLight.color*saturate(-dot(geometryNormal,directLight.direction))*.62*diffuseColor.rgb*vec3(1.,.82,.6)*RECIPROCAL_PI;');
   s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_begin>',c)}};cloth(sm,true);
  mesh(mergeGeometries(sg),sm);mesh(mergeGeometries(sp),buff);mesh(mergeGeometries(bl),dark);

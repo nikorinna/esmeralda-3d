@@ -7,11 +7,11 @@ Note: items marked "not confirmed" were named in this list but are not verified 
 ## Form and motion
 | Term | What it does | When | Where it is | Status |
 |---|---|---|---|---|
-| Procedural modelling | Creates tiles, shutters, sails or rigging from rules | Many similar pieces | `ship.js`, `laboratorio.js` | E L |
+| Procedural modelling | Creates tiles, shutters, sails or rigging from rules | Many similar pieces | `ship.js`, `house.js` | E L |
 | Noise displacement | Deforms a surface with noise | Rocks, terrain | `main.js`, the lighthouse rock | E |
 | Hydraulic erosion | Simulated droplets carve gullies into a hill | Background mountains | `erode()` | L |
 | Fractal branching | Each branch splits into smaller branches | Trees | `branch()` | L |
-| Instancing | Repeats thousands of leaves or people without slowing the scene | Foliage, crowds. 42,000 grass blades in `rio.js` | `InstancedMesh` | E L |
+| Instancing | Repeats thousands of leaves or people without slowing the scene | Foliage, crowds. 42,000 grass blades in `river.js` | `InstancedMesh` | E L |
 | Procedural waves | Ocean computed from physics, not a repeating animation | Open sea | `ocean.js`, `wind` 6 calm to 12 rough | E |
 | Wind animation | Moves leaves and distant cloth with gusts | Outdoors, background | `WIND`, sails and small flags | E L |
 | Cloth simulation | Wind pushes the cloth, weight pulls it down, the seam holds it | Flag, sail or cape **in the foreground** | `cloth.js` (Verlet) | E |
@@ -41,8 +41,8 @@ Note: items marked "not confirmed" were named in this list but are not verified 
 | Planar reflection | Reflects the scene truthfully | A second camera under the water | E L |
 | Fresnel reflections | Head-on you see the bottom; at a grazing angle, the reflection | Power 5 | E L |
 | Water refraction | Distorts and tints what is submerged | Greener with depth | L |
-| Water caustics | Net of light over what is submerged | `CAUSTICAS`. Soft if the reflection dominates | L |
-| Flow map | The current follows the channel, goes around rocks and leaves foam behind | Rivers, canals. Two out-of-phase copies stop the pattern from stretching. `rio.js` | R |
+| Water caustics | Net of light over what is submerged | `CAUSTICS`. Soft if the reflection dominates | L |
+| Flow map | The current follows the channel, goes around rocks and leaves foam behind | Rivers, canals. Two out-of-phase copies stop the pattern from stretching. `river.js` | R |
 | Wetness map, rain ripples | Puddles and rain rings on the ground | Wet street. The wet base is tested; the rings are not | — |
 | Droplet refraction | Droplets on glass that invert what is behind | Train or car windows | — |
 
@@ -58,7 +58,7 @@ Note: items marked "not confirmed" were named in this list but are not verified 
 | Emissive bloom | Halo on windows, lighthouses and the sun | Only above a brightness of 1.25 | E L |
 | Atmospheric scattering | Sky colour from the sun's altitude | Dawns, flights | — |
 | Volumetric clouds | Clouds with volume that can be flown through | Flights. Very slow without a graphics card | — |
-| Height fog | Mist that stays low and is tinted near a lantern | Valleys, rivers, early sea. Start with little: `BRUMA` in `rio.js` | R |
+| Height fog | Mist that stays low and is tinted near a lantern | Valleys, rivers, early sea. Start with little: `MIST` in `river.js` | R |
 | Practical lights, low key | Few lights, all visible in the scene: lanterns, windows | Night. One warm light per lantern and the rest cool and dark | R |
 | Soft particles | Dew and fireflies that fade when they touch something, with no hard edge | Bring the air to life. Fire, rain and snow are not yet done | R partial |
 | Selective bloom | Glow only on what gives light | Lanterns and fireflies are drawn separately; the rest is black so the bloom only picks them up. Better than a general night glow | R |

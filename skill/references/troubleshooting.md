@@ -11,7 +11,7 @@
 | Foam looks like cream | Uniform white around the rock | Break it with two noises of different scale and lower the opacity |
 | Rings or dark patches on sails and cloth | The surface shadows itself at grazing light | Raise `shadow.bias`: here it went from −0.0006 to −0.0035 |
 | The flag looks reversed | Filmed from the back | Move the camera to the other side; do not mirror the image |
-| The camera looks geometric | Many points, constant speed, gaze tied to the path | `dronFluido` in `camara.md` |
+| The camera looks geometric | Many points, constant speed, gaze tied to the path | `droneSmooth` in `camera.md` |
 | The camera passes through a sail | Untested path | One frame every half second |
 | An empty moment in the middle of a shot | The subject leaves before the next one enters | Move the gaze point ahead |
 | People are not visible | Behind a sail or too small | Separate them from the cloth and bring the camera closer |

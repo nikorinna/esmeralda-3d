@@ -17,4 +17,4 @@ o=np.stack([ch(1),ch(2)],1);o[:,0]*=np.minimum(1,t/2.6*.6+.4)
 for s,ns in[(0.1,[50]),(2.6,[57]),(5.2,[62]),(7.8,[66,74]),(10.4,[50,57,62,66,69,74])]:
     for q,m in enumerate(ns):
         i=int((s+q*.05)*SR);x=np.arange(N-i)/SR;f=440*2**((m-69)/12);y=(np.sin(2*np.pi*f*x)+.35*np.sin(4*np.pi*f*x)*np.exp(-x*2)+.12*np.sin(6*np.pi*f*x)*np.exp(-x*4))*np.exp(-x*.75)*np.minimum(1,x/.03);p=.5+.25*np.sin(m);o[i:]+=(y*.075)[:,None]*[1-p,p]
-o*=(np.minimum(1,t/.4)*np.clip((D-t)/1.4,0,1))[:,None];o=np.tanh(o*2.2);o*=.8/abs(o).max();wavfile.write('rio.wav',SR,(o*32767).astype(np.int16));print(20*np.log10(np.sqrt(np.mean(o**2))))
+o*=(np.minimum(1,t/.4)*np.clip((D-t)/1.4,0,1))[:,None];o=np.tanh(o*2.2);o*=.8/abs(o).max();wavfile.write('river.wav',SR,(o*32767).astype(np.int16));print(20*np.log10(np.sqrt(np.mean(o**2))))

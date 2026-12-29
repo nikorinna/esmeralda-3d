@@ -30,7 +30,7 @@ Palette: orange and violet. Accents: the red and blue of the flag.
 |---|---|---|
 | The flag is not as well made as the rest | It was an even mathematical wave, with no weight or seams | Simulated cloth, leaning pole, seams and weave. 3.8 s |
 | The name, a bit slower | 3.4 s with a lot of travel | 5.4 s and half the travel, with the full name on screen most of the time |
-| The camera feels geometric | The drone crossed between the masts with sharp turns | `dronFluido` from the side, 5.6 s |
+| The camera feels geometric | The drone crossed between the masts with sharp turns | `droneSmooth` from the side, 5.6 s |
 | The flag is backwards | It was filmed from the back, with the star on the right | The camera moved to the other side of the ship in every shot |
 
 Five of the seven shots were redrawn. The total duration became 30 s. The ship now moves in the same direction throughout the clip.

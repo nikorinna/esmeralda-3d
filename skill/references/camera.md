@@ -1,23 +1,23 @@
 # Nine camera moves
 
-In `scripts/camara.js`. Each receives the centre and length of the subject, and eases in and out. Names and order come from a reference capture by another creator; the code is our own.
+In `scripts/camera.js`. Each receives the centre and length of the subject, and eases in and out. Names and order come from a reference capture by another creator; the code is our own.
 
-| Name | In English | What it communicates | Use it for |
+| Name | Move | What it communicates | Use it for |
 |---|---|---|---|
 | `travelling` | Tracking shot | Accompany | Something moving forward |
-| `low-angle` (preset identifier) | Low angle | Grandeur | Bows, towers, façades |
+| `lowAngle` | Low angle | Grandeur | Bows, towers, façades |
 | `crane` | Crane up | Reveal the place | Opening or closing |
 | `orbit` | Orbit | Show the whole object | A product, a monument |
-| `drone` (preset identifier) | FPV drone | Vertigo, being there | Passing through sails, arches, streets |
-| `dronFluido` | Smooth drone | Flying alongside something, unhurried | Tracing a ship, a street, a building |
+| `drone` | FPV drone | Vertigo, being there | Passing through sails, arches, streets |
+| `droneSmooth` | Smooth drone | Flying alongside something, unhurried | Tracing a ship, a street, a building |
 | `dollyZoom` | Dolly zoom | The place closes in | A tense moment, once |
-| `cambioDeFoco` | Rack focus | Moving attention from one thing to another | Two planes with a story |
-| `camaraLenta` | Slow motion | Weight, detail | Water, cloth, dust |
+| `rackFocus` | Rack focus | Moving attention from one thing to another | Two planes with a story |
+| `slowMotion` | Slow motion | Weight, detail | Water, cloth, dust |
 | `sweep` | Whip pan | Energy | Joining two shots: cut at the blurriest point |
 
 ## So the computer does not show
-A camera looks "geometric" when it moves at constant speed, turns at marked points, or always looks at a fixed centre. `dronFluido` avoids this:
-- **Two paths:** `camino` sets where it goes; `miradas` sets where it looks. The gaze leads the path.
+A camera looks "geometric" when it moves at constant speed, turns at marked points, or always looks at a fixed centre. `droneSmooth` avoids this:
+- **Two paths:** `track` sets where it goes; `gazes` sets where it looks. The gaze leads the path.
 - **Few points:** five to seven, spaced similarly, on one long curve. Go around, not zigzag.
 - **Time smoothing** of both paths, not only of the shape of the curve.
 - **Slight roll** when turning, up to 8°, and a pulse of 5 to 10 cm.

@@ -1,126 +1,101 @@
-# La Esmeralda: 3D exploration with code
+# Case study: La Esmeralda
 
-> **Draft for Nicole's review. Not published.** Public release requires Nicole's explicit approval.
+![The training ship Esmeralda sailing at sunset, a 3D scene made with code](../media/hero-ship.jpg)
 
-![The training ship Esmeralda at sunset, rendered with Three.js](../media/hero-ship.jpg)
+**Role:** concept, research, creative direction, shot planning and review
+**Format:** 30-second vertical video, with original music
+**Tools:** Three.js, JavaScript, custom shaders, Python and FFmpeg, with AI-assisted development
 
-An unofficial, independent artistic recreation of the Chilean Navy training ship *Esmeralda*, made for educational purposes. It is not an official Navy product and not a blueprint-accurate reconstruction. The ship's name and the Chilean flag are real; the lettering, its placement and the rigging were designed for legibility and mood.
+[Watch the video](../media/esmeralda.mp4) · [Techniques](TECHNIQUES.md) · [Back to the project](../README.md)
 
-**Creative direction, research, testing and decisions: Nicole Venegas.** Implementation was built in co-creation with AI assistants (Claude, ChatGPT and Codex), each contributing according to the task. Nicole set the subject, the visual language and the shot list, reviewed every iteration against still frames and video, and decided what shipped.
+## The idea
 
-## Project at a glance
+I asked for something simple: the *Esmeralda* sailing at sunset, with the cadets up on the yards, the Chilean flag and rays of sun.
 
-| Item | Detail |
+What came back was a flat drawing. The flag floated on its own, the sails were rectangles, the sea was a set of lines, and in six seconds almost nothing moved. The colours were beautiful, and that was worth keeping.
+
+![Left: the first flat sketch. Right: the final 3D scene](../media/first-sketch-vs-final.jpg)
+
+*The first sketch and the final scene.*
+
+"Make it more realistic" was not going to fix it. I needed to name what was missing.
+
+## The research
+
+I watched how creators build 3D scenes, including early results made with Claude, and noticed that the same techniques kept coming back: textures with real detail, reflections on water, low sunlight, cloth that reacts to the wind. That gave me a vocabulary and a list of things to test.
+
+It also settled the tools. **Three.js** is a widely used JavaScript library for 3D on the web, and many of the creators I was studying work with it. I chose **Claude** as my coding partner because I had seen it produce this kind of video.
+
+## Practising on something smaller
+
+I set the ship aside and started with a house by the water. One change at a time, looking at the result before the next.
+
+![The same house in four steps: simple boxes, materials, evening light, and water with haze](../media/house-steps.jpg)
+
+*Simple boxes, then materials, then evening light, then water and haze.*
+
+A river at dusk came next, to explore what the house could not show: current that goes around the rocks, foam, low mist and light that glows only where it should.
+
+![The river before and after adding current, mist and glow](../media/river-before-after.jpg)
+
+*The same river before and after current, mist and glow.*
+
+The order that worked became the method for the ship: **shape, materials, water, light, and air last.**
+
+## Directing the ship
+
+I wanted the viewer to feel that the ship was there: cloth with weight, a sea that lifts the hull, light that comes from somewhere. Three choices guided the look:
+
+- **Light:** a low sun, so the sails glow and the shadows describe the shape.
+- **Colour:** orange and violet, with the red and blue of the flag as the accent.
+- **Rhythm:** seven shots, each with one job.
+
+| Shot | What it is for |
 |---|---|
-| Output | 30-second vertical video, 720 × 1280 px, 30 fps, H.264 with AAC stereo audio |
-| Engine | Three.js 0.170, rendered headless with puppeteer-core, bundled with esbuild |
-| Pipeline | Frame-by-frame capture through a local server, FFmpeg encode and segment join |
-| Scenes | Three: a house by the water (technique lab), a river at dusk (flow and fog lab), and the ship (final video) |
-| Audio | Original score synthesised in Python (NumPy, SciPy), deterministic seed |
-| Iterations | Three documented versions (17 s, 25.5 s, 30 s), each reviewed against test frames |
-| Reproducibility | Pinned dependencies, documented render commands, verification log in `docs/CHECKS.md` |
+| From above, with the island | Shows the place |
+| The flag, close | Gives the ship its identity |
+| The name on the hull | Says which ship it is |
+| The bow against the sky | Gives it scale |
+| The cadets on the yards | Adds a human presence |
+| A flight past the sails | Brings the viewer on board |
+| The profile against the sun | A calm ending |
 
-## Goal
+## What the reviews changed
 
-A calm, believable image that reads clearly on a phone. The viewer should see cloth respond to wind, sea with physical weight, and light that carries the form, supported by a synthesised score. The target was a convincing stylised image, not a photograph.
+The film went through three versions: 17 seconds and three shots, then 25 seconds and seven shots, then 30 seconds with five of the seven shots redone. These notes made the biggest difference.
 
-## Why 3D with code, and why Three.js
+### The flag was backwards
 
-Nicole's research began with how 3D creators improve surface quality (textures, water, materials). Public tutorials and videos showed the same techniques recurring across projects, which made them a clear, learnable set. She chose code-based 3D because every visual parameter is explicit, repeatable and easy to A/B test.
+![The flag before, with the star on the right, and after, with the star on the left](../media/fix-flag.jpg)
 
-Three.js was the natural choice. It is a mature JavaScript library for WebGL, it runs in any modern browser, its source is open, and it is widely used by 3D creators. JavaScript keeps the same language across scene logic, shaders and the render pipeline. Claude was selected as the coding partner for the implementation work, while Nicole defined the requirements, art direction and acceptance criteria.
+The star appeared on the right because the camera was filming the flag from behind. Mirroring the image would have reversed the ship's name, so the camera moved to the other side in every shot. The flag also became simulated cloth, with seams and weight, instead of a regular wave.
 
-## Research
+### The name was hard to read
 
-- Surface and material techniques: PBR maps, normal and roughness detail, and how each channel contributes to the read of wood, metal, fabric and stone.
-- Water: procedural wave fields, planar reflection and Fresnel falloff, and how they combine in a stylised sea.
-- Recurring real-time effects across creator workflows, and which were worth building first.
-- Public photographs of the vessel, used strictly as references for silhouette and proportion. No image was traced or copied.
+![The ship's name before, small and faint, and after, large and clear](../media/fix-name.jpg)
 
-## Creative direction
+On a phone, it was almost lost. It now has its own close-up, more time on screen and a slower camera.
 
-- **Cloth and water as the subject.** Sails, flag and sea are the moving elements the viewer reads first.
-- **Golden hour.** A low sun between about 6 and 25 degrees above the horizon, so light and shadow define the form.
-- **Two main colours and one accent.** Warm sunset light and blue-green sea, with the red of the Chilean flag as the accent.
-- **Measured camera language.** Travelling, orbit, drone path, dolly zoom, focus pull and pan, all with eased motion. The flag is framed from the side where it reads correctly.
-- **Original score.** Generated by a deterministic script, so its provenance is clear.
+### The camera felt mechanical
 
-## Iteration and quality control
+![Diagram of the camera path: sharp turns before, one smooth curve after](../media/fix-camera.jpg)
 
-Nicole directed three iterations. Each one was checked as still frames (start, middle and end of every shot) before any video render.
+The drone shot crossed between the masts with sharp turns. It now follows one long curve beside the ship, and the camera looks slightly ahead of where it is going.
 
-| Version | Length | Main change |
-|---|---|---|
-| 1 | 17 s, 3 shots | First complete scene: ship, sea, sky, initial camera |
-| 2 | 25.5 s, 7 shots | Texture work, a shot list with a purpose for each shot, clearer name, corrected flag |
-| 3 | 30 s, 7 shots | Cloth-simulated flag, smoothed drone path, lighthouse added, corrected sail shadows |
+## The result
 
-Issues found during review, and how they were resolved:
+A 30-second film in which the sea, the cloth, the light and the music are all generated with code, and a method I can use for the next scene. I also turned that method into [a skill](../skill/SKILL.md), a set of instructions that an AI assistant can follow.
 
-1. **Flag orientation (v1).** The canton and star were on the wrong side. Corrected in v2 and verified on the final shot.
-2. **Legibility of the name (v1).** The name did not read at phone size. Redesigned for clarity in v2; the lettering is designed for legibility, not historical reproduction.
-3. **Drone motion (v2).** The path was too fast and uneven. The first pass came from the right; to show the flag correctly, the framing was reworked to pan from the left. v3 uses one smooth arc toward the lighthouse.
-4. **Lighthouse (v1–v2).** Not in the first version. Added in v3, on the island in the background.
+What I take from it:
 
-![Left: first 3D result. Centre: version 1, reversed flag. Right: final version](../media/process-first-result-vs-final.jpg)
-
-## Method: layers, one technique at a time
-
-Before the ship, a house by the water served as a technique laboratory. Each step added one technique and was reviewed before the next:
-
-| Step | Technique | Outcome |
-|---|---|---|
-| 1 | Blockout: simple geometry for proportion and composition | The scene reads as a whole |
-| 2 | Physically based materials (albedo, normal and roughness maps) | Brick and wood acquire surface detail |
-| 3 | Planar mirror reflection with Fresnel falloff | Water reflects the architecture |
-| 4 | All three layers with a moving camera | Stable behaviour in motion |
-
-The ship followed the same order: form, material, water, light, then atmosphere and colour grade. Every layer was a separate, testable change, which made regressions easy to locate.
-
-## Techniques that worked
-
-Each effect was validated in the final video, the house lab or the river lab.
-
-| Visible effect | Technique | Location |
-|---|---|---|
-| Sea that moves without visible repetition | Procedural wave function | `scripts/ocean.js` |
-| Hull rising and falling with the swell | Buoyancy: hull follows sea height | `scripts/main.js` |
-| Flag and sails with weight and wind | Cloth simulation: Verlet integration with distance constraints | `scripts/cloth.js` |
-| Repeated rigging, leaves and blades | GPU instancing: many copies sharing one geometry | `InstancedMesh` in `scripts/ship.js` |
-| Wood, metal, fabric and stone with detail | PBR maps from Poly Haven (CC0), fetched at build time | `scripts/ship.js`, `scripts/texturas.mjs` |
-| Wind on sails and small flags | Vertex-shader displacement | `WIND` in `scripts/efectos.js` |
-| Low sun and soft deck shadows | Directional light with shadow map (3072 or 4096 px) | `scripts/main.js` |
-| Atmospheric depth | Exponential fog and aerial perspective | `scripts/main.js` |
-| Sunset sky | Sky shader driven by sun position | `scripts/main.js` |
-| Focus falloff by distance | Depth-of-field pass (`DOF`) | `scripts/main.js` |
-| Filmic colour | ACES tone mapping and a final colour pass | `scripts/main.js` |
-| Camera language | Travelling, orbit, drone, dolly zoom, focus pull, pan | `scripts/camara.js`, `SHOTS` |
-| Light halo on lamp and windows | Selective bloom above a brightness threshold | `scripts/main.js` |
-
-Experimental effects not used in the video, such as underwater caustics (off by default, enabled with `?caustics=1`), are documented in `docs/PROVENANCE.md`.
-
-## Skills demonstrated
-
-- Real-time 3D with Three.js and WebGL; custom GLSL shaders for wind, fog and tone mapping.
-- Procedural modelling and simulation: cloth, buoyancy, instancing.
-- Physically based material workflow and texture selection.
-- Creative direction, shot planning and visual quality control through still-frame review.
-- Automated rendering and encoding: headless Chromium, FFmpeg, segment joins, audio synthesis with NumPy and SciPy.
-- Documentation and reproducibility: pinned dependencies, verification log, provenance register.
+- **Naming what was missing worked better than asking for more.** "The flag needs weight" led somewhere; "more realistic" did not.
+- **Small tests answered questions early.** The house and the river showed me what each technique was for before I needed it on the ship.
+- **Close-ups need another level of detail.** A flag that works from far away does not always work up close.
 
 ## Limits
 
-- The image is stylised, not photographic. Faces, hands and close foam are not yet convincing.
-- Figures on deck are small and unmodelled in detail.
-- Final rendering is slow; still frames are fast.
-- The render uses downloaded textures; without them the test frames show fallback materials.
+The look is realistic, not photographic. People are small and have no faces, and foam seen up close is not yet convincing. The ship is an artistic recreation, not an exact model: see [what is based on references and what is artistic](HISTORICAL_ACCURACY.md).
 
-## How to reproduce
+## Credits
 
-See the README: `npm ci`, then `node scripts/texturas.mjs` for the CC0 textures, then `node scripts/render.mjs still 1,6,12 540 960` for test frames. The join and audio steps are described there.
-
-## Credits and licences
-
-Code and skill: MIT (proposed; pending approval). Video and images: CC BY-NC 4.0 (proposed; pending approval). Textures: Poly Haven, CC0, downloaded at build time, not redistributed. Dependencies keep their own licences (Three.js MIT, esbuild MIT, puppeteer-core Apache-2.0, FFmpeg external).
-
-The Navy's anthem is not used anywhere in the project.
+Concept, research, creative direction and review by Nicole Venegas. Code developed with Claude, with support from ChatGPT and Codex. Textures by Poly Haven (CC0). Unofficial project, not affiliated with the Chilean Navy. [Full credits and licences](PROVENANCE.md).

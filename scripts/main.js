@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {Ocean,SIZES} from './ocean.js';import {makeShip,hullP,ph} from './ship.js';
-import {DOF,RELIEF} from './efectos.js';import {movimientos as MV,slowTime,ease,droneSmooth} from './camara.js';
+import {DOF,RELIEF} from './effects.js';import {cameraMoves as MV,slowTime,ease,droneSmooth} from './camera.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 const Q=new URLSearchParams(location.search),W=+(Q.get('w')||1080),H=+(Q.get('h')||1920);
 const {lerp,clamp,smoothstep}=THREE.MathUtils,V=(x,y,z)=>new THREE.Vector3(x,y,z),HF=THREE.HalfFloatType;
@@ -48,8 +48,8 @@ const land=new THREE.Group();scene.add(land);{
  const rockFog=m=>m;const g=new THREE.PlaneGeometry(1,1,190,110),a=g.attributes.position;let sd=9;const hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let f=x-i,h=y-j;f=f*f*(3-2*f);h=h*h*(3-2*h);return lerp(lerp(hsh(i,j),hsh(i+1,j),f),lerp(hsh(i,j+1),hsh(i+1,j+1),f),h)},fb=(x,y)=>{let s=0,q=.5;for(let i=0;i<6;i++){s+=q*Math.abs(vn(x,y)*2-1);x=x*2.03+3;y=y*2.03+1;q*=.5}return 1-s};
  const HT=(x,z)=>{const e=Math.hypot(x/105,z/58),m=1-smoothstep(e,.25,1.0);return -9+m*(38+20*fb(x*.018+5,z*.022))+ (fb(x*.05,z*.05)-.6)*26*m*(1-m)*2+3*fb(x*.15,z*.15)*m};
  for(let i=0;i<a.count;i++){const x=a.getX(i)*250,z=a.getY(i)*150;a.setXYZ(i,x,HT(x,z),-z)}g.computeVertexNormals();const col=new Float32Array(a.count*3),n=g.attributes.normal;for(let i=0;i<a.count;i++){const k=smoothstep(n.getY(i),.72,.93)*smoothstep(a.getY(i),14,26),w=fb(a.getX(i)*.09,a.getZ(i)*.09),c=[lerp(.10+.1*w,.12,k),lerp(.08+.08*w,.13,k),lerp(.075+.07*w,.06,k)];col.set(c,i*3)}g.setAttribute('color',new THREE.BufferAttribute(col,3));
- const rm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,side:THREE.DoubleSide}),rt=ph('cliff_side','diff',1,1);rm.onBeforeCompile=s=>{s.uniforms.tRoca={value:rt};s.vertexShader='varying vec3 vOb,vNo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;vNo=normal;');
-  s.fragmentShader='varying vec3 vOb,vNo;uniform sampler2D tRoca;\n'+RELIEF+'\nvec3 tri(float k){vec3 w=pow(abs(normalize(vNo)),vec3(4.));w/=w.x+w.y+w.z;vec3 q=vOb*k;return texture2D(tRoca,q.zy).rgb*w.x+texture2D(tRoca,q.xz).rgb*w.y+texture2D(tRoca,q.xy).rgb*w.z;}\n'+s.fragmentShader.replace('#include <color_fragment>','vec3 ro=tri(.035)*.65+tri(.011)*.35;diffuseColor.rgb=mix(ro*.95,vColor*3.*(.4+ro),step(.0,vColor.g-vColor.r)*.8);').replace('#include <normal_fragment_maps>','normal=relief(-vViewPosition,normal,dot(ro,vec3(.33))*3.5);')};
+ const rm=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,side:THREE.DoubleSide}),rt=ph('cliff_side','diff',1,1);rm.onBeforeCompile=s=>{s.uniforms.tRock={value:rt};s.vertexShader='varying vec3 vOb,vNo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvOb=position;vNo=normal;');
+  s.fragmentShader='varying vec3 vOb,vNo;uniform sampler2D tRock;\n'+RELIEF+'\nvec3 tri(float k){vec3 w=pow(abs(normalize(vNo)),vec3(4.));w/=w.x+w.y+w.z;vec3 q=vOb*k;return texture2D(tRock,q.zy).rgb*w.x+texture2D(tRock,q.xz).rgb*w.y+texture2D(tRock,q.xy).rgb*w.z;}\n'+s.fragmentShader.replace('#include <color_fragment>','vec3 ro=tri(.035)*.65+tri(.011)*.35;diffuseColor.rgb=mix(ro*.95,vColor*3.*(.4+ro),step(.0,vColor.g-vColor.r)*.8);').replace('#include <normal_fragment_maps>','normal=relief(-vViewPosition,normal,dot(ro,vec3(.33))*3.5);')};
  const m=new THREE.Mesh(g,rm);land.add(m);
  const top=HT(0,0)-1.5;const cy=(a,b,h,y,c,e)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,28),new THREE.MeshStandardMaterial({color:c,roughness:.6,...e}));m.position.y=top+y+h/2;land.add(m)};
  for(let i=0;i<5;i++){const a=lerp(3.6,2.3,i/5),b=lerp(3.6,2.3,(i+1)/5);cy(b,a,5,i*5,i%2?0xb3261e:0xe9e4d8)}cy(3.3,3,.6,25,0x222222);cy(1.7,1.7,2.8,25.6,0xffd9a0,{emissive:0xffb65c,emissiveIntensity:5});cy(.2,2.2,1.9,28.4,0xa3221b);
@@ -133,7 +133,7 @@ void main(){float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.0
 const blurM=pass(`uniform sampler2D t;uniform vec2 d;void main(){vec3 c=vec3(0);float w=0.;for(int i=-4;i<=4;i++){float g=exp(-float(i*i)/8.);c+=texture2D(t,vUv+d*float(i)).rgb*g;w+=g;}gl_FragColor=vec4(c/w,1.);}`,{t:{value:null},d:{value:new THREE.Vector2()}});
 const mips=[];for(let i=0,w=hw,h=hh;i<6;i++,w>>=1,h>>=1)mips.push([RT(w,h),RT(w,h)]);
 const brM=pass(`uniform sampler2D t;void main(){vec3 c=min(texture2D(t,vUv).rgb,vec3(14.));float l=max(c.r,max(c.g,c.b));gl_FragColor=vec4(c*smoothstep(1.6,4.5,l),1.);}`,{t:{value:main.texture}}),cpM=pass(`uniform sampler2D t;void main(){gl_FragColor=texture2D(t,vUv);}`,{t:{value:null}});
-const dof=RT(W,H),DU={tC:{value:main.texture},tD:{value:dt},foco:{value:100},apertura:{value:0},cerca:{value:.8},lejos:{value:14000},asp:{value:W/H}},dofM=new THREE.ShaderMaterial({uniforms:DU,depthTest:false,depthWrite:false,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:DOF});
+const dof=RT(W,H),DU={tC:{value:main.texture},tD:{value:dt},focusDist:{value:100},aperture:{value:0},nearZ:{value:.8},farZ:{value:14000},asp:{value:W/H}},dofM=new THREE.ShaderMaterial({uniforms:DU,depthTest:false,depthWrite:false,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:DOF});
 const FU2={mb:{value:0},tC:{value:main.texture},tV:{value:vol.texture},b0:{value:0},b1:{value:0},b2:{value:0},b3:{value:0},b4:{value:0},b5:{value:0},uT:U.uT,fade:{value:1},exp0:{value:1}};
 const finM=pass(`uniform sampler2D tC,tV,b0,b1,b2,b3,b4,b5;uniform float uT,fade,exp0,mb;
 vec3 aces(vec3 x){mat3 a=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777),b=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);x=a*x;x=(x*(x+.0245786)-.000090537)/(x*(.983729*x+.4329510)+.238081);return clamp(b*x,0.,1.);}
@@ -150,27 +150,27 @@ const SHOTS=[
  {d:4.5,az:-.95,fov:[50,48],p:[V(94,4.2,-36),V(80,5.4,-42)],l:[V(27,19,0),V(24,20,0)],lh:[900,2.55,1],ray:.7,ba:[1,.6],bp:.8,ex:.86},
  {d:7,az:-1.60,fov:[43,46],p:[V(-22,8,330),V(4,10,340)],l:[V(2,34,0),V(8,36,0)],lh:[760,-1.335,1.05],ray:.62,ba:[2.55,.40],bp:1.0,ex:.88}];
 const buoy=new THREE.Group();{const m=(c,e)=>{const q=new THREE.MeshStandardMaterial({color:c,roughness:.5,...e});addFog(q);return q};const a=(g,c,y,e)=>{const o=new THREE.Mesh(g,m(c,e));o.position.y=y;buoy.add(o)};a(new THREE.CylinderGeometry(.62,.8,.75,28),0xb02a1c,.2);a(new THREE.CylinderGeometry(.16,.55,1.25,4,1,true),0xb02a1c,1.2,{side:THREE.DoubleSide,wireframe:false});a(new THREE.CylinderGeometry(.17,.17,.3,16),0xffd9a0,1.95,{emissive:0xffa23c,emissiveIntensity:3});a(new THREE.ConeGeometry(.22,.16,16),0x222222,2.17);scene.add(buoy);buoy.visible=false}
-if(Q.get('nueve')){const C=V(4,24,0),L=112,o={C,L},c0={fov:[45,45],p:[C,C],l:[C,C],lh:[0,0,1],az:-.445,ray:.8,bp:1,ex:.95,ba:[2.2,.62],land:[1000,-330,1.15]},D=+Q.get('nueve')||2.2;SHOTS.length=0;
+if(Q.get('moves')){const C=V(4,24,0),L=112,o={C,L},c0={fov:[45,45],p:[C,C],l:[C,C],lh:[0,0,1],az:-.445,ray:.8,bp:1,ex:.95,ba:[2.2,.62],land:[1000,-330,1.15]},D=+Q.get('moves')||2.2;SHOTS.length=0;
  const add=(cam,x={})=>SHOTS.push({...c0,d:D,cam,...x});
  add(MV.travelling(o),{az:-1.1});add(MV.lowAngle({...o,side:-1}),{az:-.95,ex:.86});add(MV.crane(o),{az:-.4});add(MV.orbit(o),{az:-.6});
  add(MV.drone({points:[V(-112,52,58),V(-66,40,34),V(-25.8,32.2,6.5),V(-24.5,30.5,-7),V(-2,25,-27),V(45,17,-42),V(95,12,-50),V(125,11,-54)]}),{d:D*1.5,az:-.5});
  add(MV.dollyZoom({C:V(8,22,0),width:62,dir:V(-1,-.17,.36),d0:1.05,d1:4.2}),{land:[1150,-440,1.3]});
- {const p=V(-60,2.6,96),m=V(5,16,0),u=m.clone().sub(p).setY(0).normalize(),b=p.clone().addScaledVector(u,7).add(V(-1.0,-2.6,-.9));add(MV.cambioDeFoco({pos:p,look:m,cerca:7,lejos:115,fov:44}),{buoy:b,az:-.75})}
- add(MV.camaraLenta({pos0:V(62,3.4,-15),pos1:V(57,3.0,-17),look:V(41,4.5,0),fov:52}),{az:-.95,ex:.86,d:D*1.2,tiempo:slowTime(D*1.2)});
+ {const p=V(-60,2.6,96),m=V(5,16,0),u=m.clone().sub(p).setY(0).normalize(),b=p.clone().addScaledVector(u,7).add(V(-1.0,-2.6,-.9));add(MV.rackFocus({pos:p,look:m,nearZ:7,farZ:115,fov:44}),{buoy:b,az:-.75})}
+ add(MV.slowMotion({pos0:V(62,3.4,-15),pos1:V(57,3.0,-17),look:V(41,4.5,0),fov:52}),{az:-.95,ex:.86,d:D*1.2,time:slowTime(D*1.2)});
  add(MV.sweep({pos:V(-70,7,120),from0:V(5,24,0),to0:V(1000,62,-120)}),{land:[1000,-120,1.5],az:-.9})}
-if(!Q.get('simple')&&!Q.get('nueve')){const C=V(4,24,0),L=112,c0={fov:[45,45],p:[C,C],l:[C,C],lh:[0,0,1],az:-.445,ray:.8,bp:1,ex:.95,ba:[2.6,.55],land:[560,-95,1.25]};SHOTS.length=0;
+if(!Q.get('simple')&&!Q.get('moves')){const C=V(4,24,0),L=112,c0={fov:[45,45],p:[C,C],l:[C,C],lh:[0,0,1],az:-.445,ray:.8,bp:1,ex:.95,ba:[2.6,.55],land:[560,-95,1.25]};SHOTS.length=0;
  const add=(d,cam,x={})=>SHOTS.push({...c0,d,cam,...x}),L3=(a,b,k)=>a.clone().lerp(b,k),me=k=>k+.6*(ease(k)-k),va=(p0,p1,m0,m1,f0,f1,x={})=>k=>{const e=me(k);return{pos:L3(p0,p1,e),look:L3(m0,m1,e),fov:f0+(f1-f0)*e,...x}};
  add(4.6,va(V(-215,128,-86),V(-168,66,-74),V(120,6,34),V(70,14,18),46,44),{az:.30,ray:.6,land:[560,95,1.25]});
- add(3.8,va(V(-47.2,13.6,-24.5),V(-48.6,14.4,-22.5),V(-52.0,14.0,-1.0),V(-52.2,14.4,-1.0),44,42,{foco:23.5,apertura:.04}),{az:1.30,ray:.5,ex:.98,land:[-60,1500,1]});
+ add(3.8,va(V(-47.2,13.6,-24.5),V(-48.6,14.4,-22.5),V(-52.0,14.0,-1.0),V(-52.2,14.4,-1.0),44,42,{focusDist:23.5,aperture:.04}),{az:1.30,ray:.5,ex:.98,land:[-60,1500,1]});
  add(5.4,va(V(-55.5,5.6,-19.5),V(-50.5,7.8,-24),V(-41,6.7,-5),V(-36.5,10.2,-4.6),43,50),{az:-1.05,ex:.84,land:[900,900,1]});
  add(2.6,MV.lowAngle({C,L,side:-1}),{az:-.95,ex:.86,land:[900,900,1]});
- add(2.6,va(V(50,27.5,-21),V(47.5,30.5,-23.5),V(30.6,26.6,-1.2),V(30.6,29,-.6),37,39,{foco:20,apertura:.03}),{az:-1.0,ex:.86,land:[900,900,1]});
- add(5.6,droneSmooth({dur:5.6,camino:[V(-122,40,-78),V(-78,33,-56),V(-32,26,-39),V(16,20,-31),V(58,15.5,-25),V(98,12.5,-13),V(130,12,-3)],miradas:[V(-18,22,0),V(-4,22,0),V(14,23,0),V(38,24,6),V(165,24,20),V(330,29,40),V(560,42,64)],fov:[52,58]}),{az:.36,land:[590,66,1.2]});
+ add(2.6,va(V(50,27.5,-21),V(47.5,30.5,-23.5),V(30.6,26.6,-1.2),V(30.6,29,-.6),37,39,{focusDist:20,aperture:.03}),{az:-1.0,ex:.86,land:[900,900,1]});
+ add(5.6,droneSmooth({dur:5.6,track:[V(-122,40,-78),V(-78,33,-56),V(-32,26,-39),V(16,20,-31),V(58,15.5,-25),V(98,12.5,-13),V(130,12,-3)],gazes:[V(-18,22,0),V(-4,22,0),V(14,23,0),V(38,24,6),V(165,24,20),V(330,29,40),V(560,42,64)],fov:[52,58]}),{az:.36,land:[590,66,1.2]});
  add(5.5,va(V(-22,7,-330),V(4,24,-345),V(6,34,0),V(12,33,0),43,47),{az:1.60,ray:.62,ex:.88,ba:[2.4,.42],land:[185,420,1.05]})}
 const solo=Q.get('solo');if(solo!=null)SHOTS.splice(0,99,SHOTS[+solo]);
 window.DUR=SHOTS.reduce((a,s)=>a+s.d,0);
 let cur=-1;
-window.frame=(t0)=>{let t=t0,i=0,a=t;while(i<SHOTS.length-1&&a>=SHOTS[i].d){a-=SHOTS[i].d;i++}const S=SHOTS[i],k=clamp(a/S.d,0,1),e=lerp(k,es(k),.6);t=S.tiempo?t-a+S.tiempo(a):t;U.uT.value=t;
+window.frame=(t0)=>{let t=t0,i=0,a=t;while(i<SHOTS.length-1&&a>=SHOTS[i].d){a-=SHOTS[i].d;i++}const S=SHOTS[i],k=clamp(a/S.d,0,1),e=lerp(k,es(k),.6);t=S.time?t-a+S.time(a):t;U.uT.value=t;
  ocean.update(t+i*13);const sc=(t+i*30)*SP;WU.uScroll.value=sc;
  // float the hull on the waves
  let hv=0,ps=0,rl=0,n=0;for(let x=-40;x<=40;x+=8){for(const z of[-5,0,5]){const h=ocean.height(x+sc,z);hv+=h;ps+=h*x;rl+=h*z;n++}}hv/=n;const pitch=ps/(n*640),roll=rl/(n*16.7);
@@ -179,7 +179,7 @@ window.frame=(t0)=>{let t=t0,i=0,a=t;while(i<SHOTS.length-1&&a>=SHOTS[i].d){a-=S
  const L=V(Math.cos(EL)*Math.cos(S.az),Math.sin(EL),Math.cos(EL)*Math.sin(S.az));SU.uL.value.copy(L);SU.uAz.value=S.az;scene.environmentRotation.set(0,-S.az,0);sun.position.copy(L).multiplyScalar(250).add(V(0,18,0));sun.target.position.set(0,18,0);
  // camera, riding the swell a little
  cam.fov=lerp(S.fov[0],S.fov[1],e);cam.position.lerpVectors(S.p[0],S.p[1],e);const tg=V(0,0,0).lerpVectors(S.l[0],S.l[1],e);const ch=ocean.height(cam.position.x+sc,cam.position.z);cam.position.y+=ch*.5+.15*Math.sin(t*.9);tg.y+=ch*.35;
- cam.up.set(.012*Math.sin(t*.7),1,.010*Math.sin(t*.53+1));cam.lookAt(tg);const mv=S.cam&&S.cam(k);WU.uAb.value=S.cam?1.25:.62;if(mv){cam.position.copy(mv.pos);tg.copy(mv.look);cam.fov=mv.fov;cam.up.set(0,1,0);const ch=ocean.height(cam.position.x+sc,cam.position.z);if(cam.position.y<12){cam.position.y=Math.max(cam.position.y+ch*.5,ch+1.6);tg.y+=ch*.3}cam.lookAt(tg);if(mv.giro){const f=tg.clone().sub(cam.position).normalize();cam.up.applyAxisAngle(f,mv.giro);cam.lookAt(tg)}}
+ cam.up.set(.012*Math.sin(t*.7),1,.010*Math.sin(t*.53+1));cam.lookAt(tg);const mv=S.cam&&S.cam(k);WU.uAb.value=S.cam?1.25:.62;if(mv){cam.position.copy(mv.pos);tg.copy(mv.look);cam.fov=mv.fov;cam.up.set(0,1,0);const ch=ocean.height(cam.position.x+sc,cam.position.z);if(cam.position.y<12){cam.position.y=Math.max(cam.position.y+ch*.5,ch+1.6);tg.y+=ch*.3}cam.lookAt(tg);if(mv.roll){const f=tg.clone().sub(cam.position).normalize();cam.up.applyAxisAngle(f,mv.roll);cam.lookAt(tg)}}
  buoy.visible=!!S.buoy;if(S.buoy){buoy.position.copy(S.buoy);buoy.position.y=ocean.height(S.buoy.x+sc,S.buoy.z)*.8;buoy.position.y=Math.max(buoy.position.y,cam.position.y-2.1);buoy.rotation.set(.1*Math.sin(t*1.3),0,.12*Math.sin(t*1.7))}
  cam.updateProjectionMatrix();cam.updateMatrixWorld();
  if(S.land){land.position.set(S.land[0],0,S.land[1]);land.scale.setScalar(S.land[2]);land.rotation.y=.9;S.lh=[0,0,S.land[2]]}else{land.position.set(cam.position.x+S.lh[0]*Math.cos(S.lh[1]),0,cam.position.z+S.lh[0]*Math.sin(S.lh[1]));land.scale.setScalar(S.lh[2]);land.rotation.y=-S.lh[1]+Math.PI/2+.3;}
@@ -193,6 +193,6 @@ window.frame=(t0)=>{let t=t0,i=0,a=t;while(i<SHOTS.length-1&&a>=SHOTS[i].d){a-=S
  const sp=cam.position.clone().addScaledVector(L,5000).project(cam);const front=L.dot(vd)>0?1:0;PU.sunUV.value.set(sp.x*.5+.5,sp.y*.5+.5,front);PU.rayPow.value=front*S.ray;PU.iVP.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);PU.cp.value.copy(cam.position);PU.lamp.value.copy(lamp);PU.bAng.value=S.ba[0]+S.ba[1]*a;PU.bPow.value=S.bp;run(volM,vol);
  const bl=(src,dst,x,y)=>{blurM.uniforms.t.value=src.texture;blurM.uniforms.d.value.set(x,y);run(blurM,dst)};bl(vol,vol2,1/hw,0);bl(vol2,vol,0,1/hh);bl(vol,vol2,2.3/hw,0);bl(vol2,vol,0,2.3/hh);
  run(brM,mips[0][0]);for(let m=0;m<6;m++){const[A,B]=mips[m];if(m){cpM.uniforms.t.value=mips[m-1][0].texture;run(cpM,A)}bl(A,B,1/A.width,0);bl(B,A,0,1/A.height);FU2['b'+m].value=A.texture}
- const ap=mv&&mv.apertura||0;DU.foco.value=mv&&mv.foco||100;DU.apertura.value=ap;if(ap)run(dofM,dof);FU2.tC.value=ap?dof.texture:main.texture;FU2.mb.value=mv&&mv.sweep||0;FU2.exp0.value=S.ex;FU2.fade.value=solo!=null?1:smoothstep(t0,0,.7)*(1-smoothstep(t0,DUR-1.1,DUR-.05));run(finM,null);
+ const ap=mv&&mv.aperture||0;DU.focusDist.value=mv&&mv.focusDist||100;DU.aperture.value=ap;if(ap)run(dofM,dof);FU2.tC.value=ap?dof.texture:main.texture;FU2.mb.value=mv&&mv.sweep||0;FU2.exp0.value=S.ex;FU2.fade.value=solo!=null?1:smoothstep(t0,0,.7)*(1-smoothstep(t0,DUR-1.1,DUR-.05));run(finM,null);
  return r.domElement.toDataURL('image/jpeg',.94)};
 THREE.DefaultLoadingManager.itemStart('x');THREE.DefaultLoadingManager.onLoad=()=>{window.ready=true};THREE.DefaultLoadingManager.itemEnd('x');
